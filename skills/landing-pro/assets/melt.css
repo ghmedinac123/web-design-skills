@@ -1,0 +1,69 @@
+/* Muro de imágenes de melt.mjs. Las listas son el contenido real y el respaldo. */
+.melt {
+  --melt-card: clamp(9.5rem, 26vw, 22rem);
+  --melt-gap: clamp(.875rem, 2vw, 1.75rem);
+  --melt-radius: 1.25rem;
+  --melt-surface: #fff;
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: var(--melt-gap);
+  min-height: 100svh;
+  overflow: clip;
+  background: var(--melt-surface);
+}
+.melt [data-melt-row] {
+  display: flex;
+  justify-content: center;
+  gap: var(--melt-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.melt [data-melt-row] > li { flex: none; }
+.melt [data-melt-row] img {
+  display: block;
+  width: var(--melt-card);
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--melt-radius);
+}
+.melt canvas[data-melt] {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.melt[data-melt-drag] canvas[data-melt] { cursor: grabbing; }
+.melt[data-melt-ready] canvas[data-melt] { display: block; }
+/* Las listas siguen en el flujo. Dan las medidas al lienzo y sus textos a los lectores de pantalla. */
+.melt[data-melt-ready] [data-melt-row] { opacity: 0; pointer-events: none; }
+
+/* Texto sobre un panel que se desvanece hacia fuera, para leer encima de imágenes en movimiento. */
+.melt-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  pointer-events: none;
+}
+.melt-copy::before {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: min(92%, 46rem);
+  height: min(70%, 30rem);
+  translate: -50% -50%;
+  background: color-mix(in srgb, var(--melt-surface) 90%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent);
+  mask-image: radial-gradient(closest-side, #000 55%, transparent);
+}
+.melt-copy > * { position: relative; max-width: 40rem; text-align: center; pointer-events: auto; }

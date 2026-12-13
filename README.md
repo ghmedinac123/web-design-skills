@@ -46,7 +46,7 @@ En Codex invoca `$landing-pro`. En Claude Code y Antigravity usa `/landing-pro`.
 - [Flujo principal](skills/landing-pro/SKILL.md) y [dirección visual](skills/landing-pro/references/direccion.md).
 - [Componentes y vidrio](skills/landing-pro/references/patrones.md) con CSS y filtro SVG opcional.
 - [Scroll inmersivo](skills/landing-pro/references/recetas.md) con controlador de progreso y CSS.
-- [Profundidad 3D](skills/landing-pro/references/profundidad.md) con Three.js, React Three Fiber, shader líquido, secuencia de imágenes, GSAP ScrollTrigger, Lenis, modelos de Blender y WebGPU.
+- [Profundidad 3D](skills/landing-pro/references/profundidad.md) con Three.js, React Three Fiber, shader líquido, muro de imágenes con bordes fundidos, secuencia de imágenes, GSAP ScrollTrigger, Lenis, modelos de Blender y WebGPU.
 - [Composición, movimiento y prompts](skills/landing-pro/references/movimiento.md).
 - [Integración de React, TypeScript, Tailwind y shadcn](skills/landing-pro/references/integracion.md).
 - [Orbit](skills/landing-pro/assets/react/orbit/demo.tsx) y [Stone House](skills/landing-pro/assets/react/stone/demo.tsx) como adaptaciones independientes, y [Depth](skills/landing-pro/assets/react/depth/demo.tsx) como escena 3D propia sin medios externos. Copia el TSX y el CSS correspondientes desde [components/ui](skills/landing-pro/assets/react/components/ui). Ajusta los medios remotos, las fuentes y los destinos antes de publicar.
