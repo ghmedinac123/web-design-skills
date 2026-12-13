@@ -1,0 +1,14 @@
+---
+name: componentes-pro
+description: Diseñar, implementar y pulir componentes web reutilizables para landing pages, sitios y productos. Usar al pedir secciones hero, navbar, dock flotante, botones, fondos de vidrio líquido o Liquid Glass, glassmorphism, carruseles, galerías, selectores, precios, formularios, menús, demostraciones de producto o microinteracciones accesibles en React o HTML y CSS.
+---
+
+# Crear componentes con identidad
+
+1. Determinar la tarea principal, qué recibe el componente y qué debe cambiar al actuar. Revisar los patrones del proyecto, su biblioteca de UI, espaciado, iconografía, tokens, traducciones y estados. Conservar el stack existente. Evitar añadir una dependencia para un comportamiento nativo sencillo.
+2. Elegir el patrón semántico adecuado en [catálogo de interacciones](references/patrones.md). Empezar por un caso real de la marca. Derivar la forma del contenido, organizar una acción dominante y eliminar decoración sin función. Mantener el alcance del encargo si solo se pide una pieza.
+3. Definir la API mínima. Separar datos, selección y eventos. Evitar duplicar estado controlado por el padre. Usar identificadores estables y aislados por instancia. Manejar texto largo, cero elementos, un elemento, muchos elementos y errores de red cuando apliquen.
+4. Hacer que el diseño responda al espacio del contenedor. Mantener foco visible, área táctil cómoda, interacción sin hover y orden de lectura coherente. Apuntar a contraste mínimo de 4.5:1 en texto normal y 3:1 en texto grande o controles esenciales. Probar las combinaciones sobre los fondos más claros y oscuros. Respetar movimiento reducido, alto contraste y preferencias de transparencia.
+5. Si se pide vidrio, adaptar [optic.css](assets/optic.css). Distinguir vidrio esmerilado, que difumina lo que hay detrás, de refracción, que desplaza la imagen cerca del borde. Para refracción usar [lens.mjs](assets/lens.mjs) de forma opcional según la receta. Reservar el efecto para una superficie protagonista. Mantener el contenido nítido y las tablas o formularios densos sobre fondo estable. Si se usa solo desenfoque, describirlo con precisión.
+6. Vincular cada transición a una decisión o cambio de estado. Usar transform y opacity breves, cancelar transiciones que compitan y evitar saltos de layout. Para escenas continuas al hacer scroll, combinar con $scroll-inmersivo si está disponible. Mantener el control funcional fuera de las capas decorativas.
+7. Implementar y mostrar cómo integrar la pieza en su contexto. Si se pidió un prompt, especificar anatomía, comportamiento, estilos, estados y pruebas. En código, revisar teclado, foco, tacto, carga, error, tamaños estrechos, zoom, desmontaje y dos instancias simultáneas según corresponda. Ejecutar las pruebas disponibles e informar cualquier limitación real de compatibilidad o verificación.

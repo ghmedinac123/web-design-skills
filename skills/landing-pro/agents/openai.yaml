@@ -1,0 +1,9 @@
+interface:
+  display_name: Landing Pro
+  short_description: Diseña landing pages con identidad y una acción clara
+  default_prompt: Usa $landing-pro para crear una landing profesional que muestre
+    mi producto en acción y permita pedir una demo.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: true
