@@ -1,0 +1,192 @@
+.stone-trip {
+	--gutter: clamp(20px, 5vw, 90px);
+	background: #11100d;
+	color: #f5efe6;
+	font:
+		400 1rem / 1.5 "Albert Sans",
+		system-ui,
+		sans-serif;
+}
+.stone-trip .stone-area {
+	height: 780svh;
+	position: relative;
+}
+.stone-trip .stone-area[data-static="true"] {
+	height: 100svh;
+}
+.stone-trip .stone-stage {
+	height: 100svh;
+	position: sticky;
+	top: 0;
+	overflow: hidden;
+	isolation: isolate;
+}
+.stone-trip .stone-stage > :is(img, video),
+.stone-trip .stone-stage::before {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	z-index: -2;
+}
+.stone-trip .stone-stage::before {
+	content: "";
+	background: linear-gradient(
+		#0009,
+		transparent 32%,
+		transparent 48%,
+		#11100dc9 94%,
+		#11100d
+	);
+	z-index: -1;
+}
+.stone-trip .stone-stage header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 3svh var(--gutter);
+	gap: 1rem;
+}
+.stone-trip h1 {
+	font:
+		500 clamp(1.3rem, 2.4vw, 2rem) / 1 "Instrument Serif",
+		Georgia,
+		serif;
+	margin: 0;
+}
+.stone-trip .stone-stage :is(button, a) {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.65rem;
+	padding: 0.75rem 1rem;
+	font: inherit;
+	color: inherit;
+	border: 1px solid #fff8;
+	border-radius: 3em;
+	background: #11100dab;
+	text-decoration: none;
+	cursor: pointer;
+}
+.stone-trip .stone-stage a {
+	position: absolute;
+	bottom: 4svh;
+	right: var(--gutter);
+}
+.stone-trip .stone-beat {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	align-items: flex-start;
+	padding: 0 var(--gutter) max(16svh, 90px);
+	margin: 0;
+	pointer-events: none;
+	font:
+		400 clamp(2.2rem, min(7vw, 12svh), 8rem) / 1.03 "Instrument Serif",
+		Georgia,
+		serif;
+	letter-spacing: -0.045em;
+	text-shadow: 0 2px 16px #0009;
+}
+.stone-trip .stone-beat > span {
+	overflow: hidden;
+	padding: 0.1em;
+	margin: -0.1em;
+}
+.stone-trip .stone-beat span {
+	display: block;
+}
+.stone-trip .stone-shade {
+	align-items: center;
+	justify-content: center;
+	letter-spacing: 0.15em;
+	font: 500 1rem system-ui;
+	text-transform: uppercase;
+}
+.stone-trip .stone-stone {
+	justify-content: center;
+	padding-left: 59%;
+	font-size: clamp(2rem, 4.5vw, 6rem);
+}
+.stone-trip .stone-end {
+	align-items: flex-end;
+}
+@media (min-width: 768px) and (aspect-ratio > 4 / 3) {
+	.stone-trip .stone-glass {
+		display: grid;
+		grid-template-columns: 27.5% 26.9% 20%;
+		justify-content: end;
+		align-items: start;
+		padding: 18svh 0 0;
+		font-size: 5.2vw;
+		color: #161410;
+		text-shadow: 0 1px 15px #fff9;
+	}
+}
+.stone-trip .stone-info {
+	padding: 12svh var(--gutter);
+}
+.stone-trip h2 {
+	max-width: 18ch;
+	font:
+		400 clamp(2.2rem, 5vw, 6rem) / 1.08 "Instrument Serif",
+		Georgia,
+		serif;
+	letter-spacing: -0.03em;
+	margin: 0 0 1em;
+}
+.stone-trip .stone-info p {
+	max-width: 42ch;
+}
+.stone-trip .stone-info :is(ul, div) {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	list-style: none;
+	gap: 3vw;
+	margin: 4rem 0;
+	padding: 0;
+}
+.stone-trip li {
+	display: flex;
+	gap: 0.75rem;
+	align-items: center;
+}
+.stone-trip figure {
+	margin: 0;
+}
+.stone-trip figure img {
+	width: 100%;
+	object-fit: cover;
+	aspect-ratio: 16 / 9;
+	border-radius: 10px;
+}
+.stone-trip figcaption {
+	margin-top: 1rem;
+}
+@media (max-width: 767px) {
+	.stone-trip .stone-area {
+		height: 620svh;
+	}
+	.stone-trip .stone-stage::before {
+		background: linear-gradient(
+			#11100daa,
+			transparent 30%,
+			#11100daa 70%,
+			#11100d
+		);
+	}
+	.stone-trip .stone-beat {
+		padding-inline: var(--gutter);
+		justify-content: flex-end;
+		font-size: clamp(1.7rem, min(9vw, 12svh), 4rem);
+	}
+	.stone-trip .stone-info :is(ul, div) {
+		grid-template-columns: 1fr;
+		gap: 2rem;
+	}
+	.stone-trip .stone-stage button {
+		font-size: 0.875rem;
+	}
+}

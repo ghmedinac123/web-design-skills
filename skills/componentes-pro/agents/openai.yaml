@@ -1,9 +1,0 @@
-interface:
-  display_name: Componentes Pro · Liquid Glass
-  short_description: Crea componentes accesibles con vidrio líquido opcional
-  default_prompt: Usa $componentes-pro para construir una navegación de vidrio líquido
-    y un selector de funciones adaptados a mi marca.
-  icon_small: assets/icon.svg
-  icon_large: assets/icon.svg
-policy:
-  allow_implicit_invocation: true

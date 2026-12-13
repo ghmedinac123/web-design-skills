@@ -1,0 +1,224 @@
+.orbit-cards {
+	position: relative;
+	overflow: hidden;
+	background: var(--orbit-bg, #fbfaf7);
+	color: var(--orbit-fg, #151515);
+	font:
+		500 1rem / 1.35 Inter,
+		system-ui,
+		sans-serif;
+	text-align: center;
+	container-type: inline-size;
+}
+.orbit-cards header,
+.orbit-cards .oc-actions,
+.orbit-cards :is(button, a) {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.8rem;
+	flex-wrap: wrap;
+}
+.orbit-cards header {
+	padding: 1.4rem 6%;
+	justify-content: space-between;
+	font-size: 1.4rem;
+	letter-spacing: -0.04em;
+}
+.orbit-cards :is(button, a) {
+	color: inherit;
+	background: transparent;
+	text-decoration: none;
+	border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+	padding: 0.8rem 1.3rem;
+	min-height: 44px;
+	font:
+		500 0.94rem / 1.3 Inter,
+		system-ui,
+		sans-serif;
+	cursor: pointer;
+	border-radius: 2rem;
+}
+.orbit-cards a:first-child {
+	background: var(--orbit-action, #151515);
+	color: var(--orbit-action-fg, white);
+}
+.orbit-cards :is(a, button):hover {
+	box-shadow: 0 6px 14px #1111;
+}
+.orbit-cards h1 {
+	font:
+		500 clamp(2.65rem, 7.1cqw, 7rem) / 0.96 Newsreader,
+		Georgia,
+		serif;
+	letter-spacing: -0.065em;
+	margin: 3cqw auto 0;
+	padding: 0 0.25em;
+	text-wrap: balance;
+	overflow-wrap: anywhere;
+}
+.orbit-cards em {
+	display: block;
+	font-weight: 400;
+}
+.orbit-cards p {
+	white-space: pre-line;
+	max-width: 50ch;
+	margin: 1.5rem auto;
+	padding: 0 1rem;
+	opacity: 0.78;
+}
+.orbit-cards .oc-actions {
+	padding-inline: 1rem;
+}
+.orbit-cards aside {
+	position: absolute;
+	left: 7%;
+	top: 31%;
+	text-align: left;
+	transform: rotate(-6deg);
+	padding: 2rem;
+	background: white;
+	color: #181818;
+	border-radius: 22px;
+	box-shadow: 0 14px 40px -15px #29241e38;
+}
+.orbit-cards aside + aside {
+	left: auto;
+	right: 7%;
+	top: 40%;
+	transform: rotate(8deg);
+}
+.orbit-cards aside svg {
+	display: block;
+	margin-bottom: 1.6rem;
+}
+.orbit-cards ul {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+.orbit-cards .oc-scene {
+	margin-top: 1.4rem;
+	position: relative;
+	height: min(68cqw, 520px);
+	pointer-events: none;
+}
+.orbit-cards .oc-scale {
+	position: absolute;
+	left: 50%;
+	width: 765px;
+	height: 520px;
+	transform-origin: top center;
+	transform: translateX(-50%) scale(var(--oc-scale, 1));
+	perspective: 1980px;
+	perspective-origin: 570px 285px;
+}
+.orbit-cards .oc-scale img {
+	position: absolute;
+	left: 22px;
+	top: 0;
+	max-width: none;
+	transform: translateZ(0);
+}
+.orbit-cards .oc-axis,
+.orbit-cards .oc-axis div:not(.oc-slice, .oc-face, .oc-face *) {
+	position: absolute;
+	transform-style: preserve-3d;
+}
+.orbit-cards .oc-axis {
+	left: 391px;
+	top: 227px;
+	transform: rotateX(15.7deg) rotateZ(-2.8deg);
+}
+.orbit-cards .oc-slice {
+	position: absolute;
+	overflow: hidden;
+	height: 82px;
+}
+.orbit-cards .oc-face {
+	position: absolute;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	box-sizing: border-box;
+	padding-left: 16px;
+	text-align: left;
+	white-space: nowrap;
+	border-radius: 14px;
+	background:
+		linear-gradient(100deg, #efefed, #f8f8f7 42%, #e3e3e1) center / cover;
+	color: #181818;
+	box-shadow: inset 0 0 0 1px white;
+}
+.orbit-cards .oc-face span {
+	display: grid;
+	place-items: center;
+	width: 27px;
+	height: 27px;
+	border-radius: 8px;
+}
+.orbit-cards .oc-face small {
+	display: block;
+	font-size: 10px;
+}
+.orbit-cards .oc-back .oc-face {
+	background: #ebebe9 !important;
+}
+.orbit-cards .oc-back .oc-face > * {
+	visibility: hidden;
+}
+@container (width < 1100px) {
+	.orbit-cards aside {
+		display: none;
+	}
+}
+@media (prefers-reduced-motion: no-preference) {
+	.orbit-cards :is(h1, em, p, .oc-actions, .oc-scene) {
+		animation: oc-rise 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+	}
+	.orbit-cards em {
+		animation-delay: 0.12s;
+	}
+	.orbit-cards p {
+		animation-delay: 0.2s;
+	}
+	.orbit-cards .oc-actions {
+		animation-delay: 0.28s;
+	}
+	.orbit-cards .oc-scene {
+		animation-delay: 0.36s;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.orbit-cards header button {
+		display: none;
+	}
+}
+@keyframes oc-rise {
+	from {
+		opacity: 0;
+		translate: 0 16px;
+	}
+}
+.orbit-cards .oc-scale img[hidden] {
+	display: none;
+}
+.orbit-cards .oc-scale:has(img[hidden])::before {
+	content: "";
+	position: absolute;
+	inset: 34px 163px 46px;
+	border-radius: 50%;
+	background: radial-gradient(
+		circle at 30% 25%,
+		#fff 4%,
+		#ece7fb 35%,
+		#b9c4df 62%,
+		#838ead 80%,
+		#faf7ff 98%
+	);
+	transform: translateZ(0);
+}

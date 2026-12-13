@@ -1,9 +1,0 @@
-interface:
-  display_name: Scroll Inmersivo
-  short_description: Vincula escenas, vídeo y profundidad al desplazamiento
-  default_prompt: Usa $scroll-inmersivo para convertir el hero en un recorrido reversible
-    que entre en el producto al hacer scroll.
-  icon_small: assets/icon.svg
-  icon_large: assets/icon.svg
-policy:
-  allow_implicit_invocation: true
