@@ -1,6 +1,6 @@
 ---
 name: landing-pro
-description: Diseñar, implementar o auditar experiencias web en proyectos nuevos y existentes de cualquier sector. Usar para landing pages, webs comerciales, páginas de producto, portafolios, interfaces de aplicaciones, componentes aislados, demos interactivas, Liquid Glass, scroll inmersivo, vídeo por scroll, secuencias de imágenes, escenas 3D con Three.js, React Three Fiber, WebGL o WebGPU, shaders GLSL, GSAP ScrollTrigger, Lenis, modelos de Blender, tarjetas 3D, animaciones Motion, adaptación de referencias, integración de React o shadcn y prompts de diseño web. También cubre los encargos antes llamados componentes-pro y scroll-inmersivo.
+description: Diseñar, implementar o auditar experiencias web en proyectos nuevos y existentes de cualquier sector. Usar para landing pages, webs comerciales, páginas de producto, portafolios, interfaces de aplicaciones, componentes aislados, demos interactivas, Liquid Glass, scroll inmersivo, vídeo por scroll, secuencias de imágenes, muros o marquees de imágenes, escenas 3D con Three.js, React Three Fiber, WebGL o WebGPU, shaders GLSL, GSAP ScrollTrigger, Lenis, modelos de Blender, tarjetas 3D, animaciones Motion, adaptación de referencias, integración de React o shadcn y prompts de diseño web. También cubre los encargos antes llamados componentes-pro y scroll-inmersivo.
 ---
 
 # Diseñar para una tarea concreta
@@ -22,7 +22,7 @@ Consultar solo las filas que correspondan. Combinar técnicas cuando expliquen d
 | Producto interno, panel o proceso largo | Priorizar contexto, densidad, filtros, estados vacíos, permisos, recuperación de errores y continuidad entre vistas. Reservar el movimiento para orientar sobre cambios. |
 | Control, navegación, formulario, vidrio | Consultar [patrones](references/patrones.md). Adaptar [optic.css](assets/optic.css) y solo para refracción [lens.mjs](assets/lens.mjs). Mantener una superficie opaca de respaldo. |
 | Progreso reversible, capas, vídeo o cámara | Consultar [recetas](references/recetas.md). Para JS nativo usar [controlador](assets/scene.mjs) con [estilos](assets/scene.css). Para vídeo React ver el ejemplo Stone House. |
-| Escena 3D, cámara por scroll, shader, modelo de Blender, GSAP o Lenis | Decidir la técnica con [profundidad](references/profundidad.md). Partir de [depth.mjs](assets/depth.mjs), [liquid.mjs](assets/liquid.mjs), [frames.mjs](assets/frames.mjs) o [smooth.mjs](assets/smooth.mjs). Diseñar el póster primero, la escena lo reemplaza cuando hay WebGL y recorrido. |
+| Escena 3D, cámara por scroll, shader, muro de imágenes, modelo de Blender, GSAP o Lenis | Decidir la técnica con [profundidad](references/profundidad.md). Partir de [depth.mjs](assets/depth.mjs), [liquid.mjs](assets/liquid.mjs), [frames.mjs](assets/frames.mjs), [melt.mjs](assets/melt.mjs) o [smooth.mjs](assets/smooth.mjs). Diseñar el póster primero, la escena lo reemplaza cuando hay WebGL y recorrido. |
 | Integrar un componente, sus props, dependencias y estilos | Aplicar la [guía de integración](references/integracion.md). Comprobar el montaje en la ruta solicitada y el caso de uso real. |
 | Hero editorial, tarjetas orbitales, demo con Motion o prompt de este nivel | Usar [composición y movimiento](references/movimiento.md). Elegir entre un recorrido, una órbita o interacción directa según lo que se deba entender. |
 

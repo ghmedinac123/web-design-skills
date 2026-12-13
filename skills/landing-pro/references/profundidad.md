@@ -9,6 +9,7 @@ Partir del efecto y llegar a la herramienta. Una página usa una o dos filas de 
 | Un objeto que se rodea, se abre o se recorre con cámara libre | Three.js con [depth.mjs](../assets/depth.mjs). En React, [DepthScrollScene](../assets/react/components/ui/depth-scroll-scene.tsx) sobre React Three Fiber | Basta un ángulo. Un render con capas en CSS pesa menos |
 | Una toma fotorrealista ya filmada o renderizada, reversible | Vídeo por scroll con bindFilm de [scene.mjs](../assets/scene.mjs). Si el retroceso salta, secuencia con [frames.mjs](../assets/frames.mjs) | El plano no tiene recorrido. Usar una foto |
 | Fondo vivo, vidrio, líquido o imagen que se deforma | Shader GLSL con [liquid.mjs](../assets/liquid.mjs) sobre un plano | Hay texto largo encima. Darle una superficie estable |
+| Una colección de imágenes que deriva sola y se puede arrastrar | Muro en WebGL con [melt.mjs](../assets/melt.mjs) y [melt.css](../assets/melt.css) | Hay menos de seis imágenes propias o cada una pide lectura detenida. Usar una cuadrícula |
 | Varios elementos coordinados en una sección fijada | GSAP ScrollTrigger con pinStory de [smooth.mjs](../assets/smooth.mjs) | Cambia una sola propiedad. Usar mountScene |
 | Inercia uniforme entre ratón, trackpad y rueda | Lenis con mountSmooth de [smooth.mjs](../assets/smooth.mjs) | Paneles, formularios largos y productos internos |
 | Entradas, cambios de estado y de disposición de componentes | Motion, ver [composición y movimiento](movimiento.md) | La cámara o la escena. Eso lo mueve el progreso |
@@ -91,6 +92,43 @@ scene.add(back)
 ~~~
 
 Para la lente bajo el puntero, convertir la posición a coordenadas del plano entre 0 y 1 y llamar a liquid.point(x, y) con y = 0 abajo. En pantallas táctiles dejar el puntero en el centro. Para una imagen, cargarla con TextureLoader, pasarla como map y llamar a liquid.resize(ancho, alto) con el tamaño del plano. Empezar con amount entre 0.02 y 0.05. Por encima de 0.08 la imagen deja de reconocerse.
+
+## Muro de imágenes con bordes fundidos
+
+Para portafolios, catálogos y galerías de clientes. Filas de imágenes derivan en sentidos alternos. El centro queda nítido para leer el titular y hacia los lados las tarjetas se hunden, se estiran y se separan en color. Copiar melt.mjs y melt.css. No requiere bibliotecas.
+
+~~~html
+<section class="melt" aria-label="Proyectos recientes">
+  <canvas data-melt aria-hidden="true"></canvas>
+  <ul data-melt-row>
+    <li><img src="/obras/casa-rio.webp" width="800" height="600" alt="Casa de madera junto al río"></li>
+    <!-- cinco o más por fila -->
+  </ul>
+  <ul data-melt-row>…</ul>
+  <ul data-melt-row>…</ul>
+  <div class="melt-copy">
+    <div>
+      <h1>Casas que nacen del terreno</h1>
+      <a href="#obras">Ver las obras</a>
+      <button type="button" data-melt-pause>Pausar el movimiento</button>
+    </div>
+  </div>
+</section>
+~~~
+
+~~~js
+import {mountMelt} from './melt.mjs'
+const release = mountMelt(document.querySelector('.melt'), {speed: 30, sharp: .5, melt: 1, split: .7})
+~~~
+
+- Las listas son el contenido y el respaldo. De ellas salen las imágenes, sus textos alternativos y las medidas. Sin WebGL, si una imagen falla o si su servidor no permite CORS, esas mismas listas quedan a la vista como una composición estática.
+- Ajustar tamaño, separación, radio y fondo con las variables --melt-card, --melt-gap, --melt-radius y --melt-surface. El lienzo las lee del HTML ya maquetado, también al cambiar el ancho.
+- Usar imágenes propias servidas desde el mismo origen o desde un CDN que envíe Access-Control-Allow-Origin. Hasta cuatro filas. Con pocas imágenes repartirlas en dos filas.
+- El botón data-melt-pause es obligatorio mientras haya deriva. Cada fila se arrastra en horizontal y conserva el impulso al soltar. El desplazamiento vertical de la página sigue siendo nativo.
+- Con movimiento reducido el muro queda quieto y se puede arrastrar. Fuera de pantalla y con la pestaña oculta no se dibuja.
+- Bajar melt a 0.5 y split a 0.3 para marcas sobrias. Subir sharp a 0.65 si el titular es largo. El panel de `.melt-copy` da contraste al texto sobre imágenes que cambian.
+
+La técnica sirve para otros efectos de pantalla completa. Dibujar todo en un solo pase, calculando para cada píxel a qué punto de la disposición plana corresponde. Pagar las muestras extra solo donde el efecto se ve. Reunir las imágenes en una textura. Guardar posición y velocidad fuera del estado de React para no volver a renderizar por cuadro.
 
 ## Secuencia de imágenes
 

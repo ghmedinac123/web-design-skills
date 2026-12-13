@@ -29,6 +29,10 @@ Usar [Orbit Hero](../assets/react/components/ui/orbit-cards-hero.tsx) y su [demo
 - Dar entrada escalonada al título, explicación, acción y sujeto. Pausar al salir de pantalla y ofrecer pausa manual para movimiento continuo. Mantener información equivalente en HTML accesible, sin duplicarla por tira. Para interacción, colocar controles en zonas estables. Evitar perseguir objetivos en movimiento.
 - Si la marca tiene selector de tema, derivar acento, superficies, sombras, foco y tinte de sus variables. Mantener los colores oficiales de terceros. Probar el selector real en ambos modos, verificar contraste y que la personalización conserve el estado de la demo.
 
+### Una colección que pasa
+
+Usar el muro de imágenes de [profundidad](profundidad.md) cuando la prueba es la cantidad y variedad del trabajo, como obras entregadas, productos de un catálogo o fotos de un lugar. El titular afirma qué une a la colección y la acción lleva a verla ordenada. Elegir imágenes con el mismo tratamiento de luz y color para que el conjunto se lea como una marca. Si el visitante debe comparar o elegir una pieza, preferir la demo que responde.
+
 ### Una demo que responde
 
 Preferir esta vía si el visitante tiene que tomar una decisión. Ejemplo de máquina de estados para una reserva o un cotizador.
