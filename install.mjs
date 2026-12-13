@@ -7,7 +7,13 @@ import {fileURLToPath} from 'node:url'
 const source = join(dirname(fileURLToPath(import.meta.url)), 'skills')
 const names = ['landing-pro']
 const legacy = ['componentes-pro', 'scroll-inmersivo']
-const clients = {codex: ['.agents'], claude: ['.claude'], both: ['.agents', '.claude']}
+// Carpeta de skills de cada cliente dentro del proyecto y dentro del usuario.
+const places = {
+  codex: {project: ['.agents', 'skills'], user: ['.agents', 'skills']},
+  claude: {project: ['.claude', 'skills'], user: ['.claude', 'skills']},
+  antigravity: {project: ['.agents', 'skills'], user: ['.gemini', 'config', 'skills']},
+}
+const clients = {codex: ['codex'], claude: ['claude'], antigravity: ['antigravity'], both: ['codex', 'claude'], all: ['codex', 'claude', 'antigravity']}
 const args = process.argv.slice(2)
 const migrate = args.at(-1) === '--migrate'
 if (migrate) args.pop()
@@ -17,12 +23,12 @@ const user = mode === '--global' && !path
 const project = mode === '--project' && path && !extra.length
 const custom = mode === '--dest' && path && !extra.length && client === 'codex'
 if (!user && !project && !custom) {
-  console.error('Uso: node install.mjs [codex|claude|both] --global | --project RUTA\n     node install.mjs --dest RUTA [--migrate]')
+  console.error('Uso: node install.mjs [codex|claude|antigravity|both|all] --global | --project RUTA\n     node install.mjs --dest RUTA [--migrate]')
   process.exit(2)
 }
 if (project && !(await lstat(resolve(path))).isDirectory()) throw Error('Indica una carpeta de proyecto existente')
-const destinations = custom ? [resolve(path)] : clients[client].map(folder =>
-  join(user ? homedir() : resolve(path), folder, 'skills'))
+const destinations = custom ? [resolve(path)] : [...new Set(clients[client].map(name =>
+  join(user ? homedir() : resolve(path), ...places[name][user ? 'user' : 'project'])))]
 
 async function identical(a,b) {
   const info = await lstat(b)

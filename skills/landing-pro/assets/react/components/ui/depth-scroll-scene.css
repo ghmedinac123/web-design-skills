@@ -1,0 +1,11 @@
+/* Without the journey the section is one screen with the poster. */
+.depth-scroll { position: relative; }
+.depth-scroll .depth-stage { position: relative; min-height: 100svh; overflow: clip; display: grid; }
+.depth-scroll .depth-stage > * { grid-area: 1 / 1; min-width: 0; }
+.depth-scroll .depth-poster :is(img, picture, video) { width: 100%; height: 100%; object-fit: cover; display: block; }
+.depth-scroll .depth-canvas { position: absolute; inset: 0; opacity: 0; transition: opacity .5s ease; }
+.depth-scroll .depth-canvas[data-ready="true"] { opacity: 1; }
+.depth-scroll .depth-overlay { position: relative; z-index: 1; pointer-events: none; }
+.depth-scroll .depth-overlay :is(a, button, input, select, textarea, summary) { pointer-events: auto; }
+.depth-scroll[data-on="true"] { height: calc(var(--depth-travel, 3) * 100svh); }
+.depth-scroll[data-on="true"] .depth-stage { position: sticky; top: 0; height: 100svh; min-height: 0; }
