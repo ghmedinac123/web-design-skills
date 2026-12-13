@@ -12,13 +12,7 @@ Usar [Stone House](../assets/react/components/ui/stone-house-scroll-hero.tsx) y 
 - Elegir fotogramas enteros, una búsqueda a la vez. Al recibir seeked aplicar el destino más reciente, incluso si el usuario ya dejó de desplazar. Detener antes del último fotograma. Comprobar soporte de rangos HTTP, códec, keyframes, póster inicial y estado final. Si el decodificador se atrasa, reducir resolución o distancia entre fotogramas clave.
 - Para object-fit cover centrado calcular escala = max(anchoVisible/anchoFuente, altoVisible/altoFuente). Situar un punto horizontal u en (anchoVisible − anchoEscalado)/2 + u × anchoEscalado. Repetir para Y. Ejemplo de oclusión, medir el borde de la piscina por fotograma, interpolar Y y recortar la línea en ese límite. No recortar un control enfocable.
 - En retrato, si se pierden los paneles laterales, juntar las líneas en una columna con contraste estable. En movimiento reducido ofrecer un póster, texto completo y galería estática. Si hay sonido, descargar tras una acción, cruzar ganancias por escena, pausar fuera de vista y al ocultar la pestaña. Los sonidos puntuales solo se disparan al cruzar hacia delante. Rearmarlos al retroceder claramente.
-- Colocar cada texto en coordenadas del vídeo y no de la ventana. Definir la caja que cubre el encuadre, --w: max(100vw, 177.78svh) y --h: max(100svh, 56.25vw) para 16:9, y situar con calc((100vw − var(--w)) / 2 + x × var(--w)). El rótulo queda sobre el mismo techo o la misma pared en cualquier proporción. Acotar con clamp para que un recorte fuerte lo empuje hacia dentro.
-- Elegir tinta oscura o clara según la zona vacía del plano donde cae el texto. Donde ninguna aguanta, oscurecer el plano entero con una capa de opacidad en rampas largas. Una rampa corta que coincide con una búsqueda se percibe como un salto.
-- Hacer que las líneas entren subiendo desde una máscara con relleno suficiente para acentos y descendentes, y que salgan solo desvaneciéndose, un poco más rápido de lo que entraron.
-- Fundir el pie del último encuadre con el color de la sección siguiente usando un degradado en curva suave, calculado desde la geometría del scroll y no desde el valor suavizado. Extender un grano fino por ambas zonas para que se lean como una sola superficie.
-- Escribir cada estilo solo cuando su valor cambia y ejecutar el bucle únicamente con la sección cerca de la pantalla.
-- En iOS el vídeo no se descarga hasta que se intenta reproducir. Llamar a play en silencio y pausar de inmediato al montar, y repetirlo en el primer toque si el sistema lo rechaza.
-- Para sonido ambiente usar Web Audio con bucles en búfer, mezclados por el segundo de la toma. Un filtro paso bajo común apaga el exterior mientras hay vidrio entre la cámara y el paisaje. Suspender el contexto al quedar en silencio.
+- Para conseguir la toma, colocar el texto dentro del plano, recortar para móvil, sonorizar y entregar el último encuadre a la página, seguir [película](pelicula.md).
 - Aplicación distinta, para un fabricante seguir una sola pieza desde la materia prima al acabado y terminar en una comparación de variantes. Con pocas fotos, usar cortes por capas en vez de inventar una toma de vídeo.
 
 ### Un sujeto y sus relaciones
@@ -32,6 +26,18 @@ Usar [Orbit Hero](../assets/react/components/ui/orbit-cards-hero.tsx) y su [demo
 ### Una colección que pasa
 
 Usar el muro de imágenes de [profundidad](profundidad.md) cuando la prueba es la cantidad y variedad del trabajo, como obras entregadas, productos de un catálogo o fotos de un lugar. El titular afirma qué une a la colección y la acción lleva a verla ordenada. Elegir imágenes con el mismo tratamiento de luz y color para que el conjunto se lea como una marca. Si el visitante debe comparar o elegir una pieza, preferir la demo que responde.
+
+### Un mecanismo que se repite
+
+Usarla cuando el producto actúa solo y lo que convence es ver la causa y el efecto, como una alerta que dispara una acción, un pedido que se enruta o un mensaje que recibe respuesta. Una simulación en bucle cuenta ese ciclo en cinco a ocho segundos sin pedir nada al visitante.
+
+- Escribir el ciclo como una línea de tiempo de cuatro a seis hechos con su segundo. Por ejemplo aparece la señal, se redacta la respuesta, sale el envío, llega y vuelve la contestación. Una máquina de estados por ciclo avanza según el tiempo transcurrido. Permitir dos o tres ciclos a la vez, escalonados, y apartar sus rótulos para que no se tapen.
+- Enlazar el titular con los hechos. La palabra que nombra un paso se subraya en el instante en que ese paso ocurre en la escena.
+- Dar profundidad con tamaño, desenfoque y contraste. Lo que no participa queda atenuado. El elemento elegido pasa a nítido y al frente mientras dura su ciclo y conserva una marca al terminar.
+- Mover los actores en HTML con transform y dibujar hilos, arcos y destellos en un único canvas 2D superpuesto. Una curva de Bézier cuadrática entre origen y destino sirve de trayectoria para lo que viaja. Leer el color de acento de la variable CSS de la marca.
+- Usar un generador aleatorio con semilla para que la escena sea reproducible. Avanzar con el tiempo real transcurrido y un tope por cuadro, así una pestaña lenta no acelera ni congela la historia.
+- Con movimiento reducido, simular el ciclo sin dibujar hasta un instante representativo y mostrar ese cuadro quieto. Ofrecer pausa. Marcar la escena como decorativa y contar el mismo ciclo en el texto de la página.
+- Usar datos de ejemplo verosímiles e identificados como ejemplo. Evitar nombres de empresas reales presentadas como clientes o casos.
 
 ### Una demo que responde
 
