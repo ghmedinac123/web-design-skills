@@ -25,17 +25,20 @@ Elige un único ámbito por cliente. Añade --migrate al final del comando elegi
 | --- | --- | --- |
 | Codex | `node install.mjs codex --global` | `node install.mjs codex --project "../mi-proyecto"` |
 | Claude Code | `node install.mjs claude --global` | `node install.mjs claude --project "../mi-proyecto"` |
-| Ambos | `node install.mjs both --global` | `node install.mjs both --project "../mi-proyecto"` |
+| Antigravity | `node install.mjs antigravity --global` | `node install.mjs antigravity --project "../mi-proyecto"` |
+| Codex y Claude Code | `node install.mjs both --global` | `node install.mjs both --project "../mi-proyecto"` |
+| Los tres | `node install.mjs all --global` | `node install.mjs all --project "../mi-proyecto"` |
 
-Codex usa .agents/skills y Claude Code usa .claude/skills. Para otra carpeta de skills usa `node install.mjs --dest "../ruta/skills"`. El instalador funciona sin paquetes externos y solo instala la skill. Inicia una sesión nueva en el cliente.
+Codex usa .agents/skills y Claude Code usa .claude/skills. Antigravity usa .agents/skills en el proyecto y ~/.gemini/config/skills para el usuario. Para otra carpeta de skills usa `node install.mjs --dest "../ruta/skills"`. El instalador funciona sin paquetes externos y solo instala la skill. Inicia una sesión nueva en el cliente.
 
 ## Pedidos de ejemplo
 
-En Codex invoca `$landing-pro`. En Claude Code usa `/landing-pro`.
+En Codex invoca `$landing-pro`. En Claude Code y Antigravity usa `/landing-pro`.
 
 - Diseña la página de un hotel rural con fotos propias. Conserva las fechas mientras comparo habitaciones y resuelve qué pasa si falla la consulta.
 - Integra este componente en el frontend existente. Respeta el tema, los cinco idiomas y el teclado. Prueba el flujo en móvil y escritorio.
 - Crea una demo de agenda simulada. Permite cambiar de canal, elegir una hora, transferir a una persona y volver a empezar sin enviar mensajes.
+- Crea la portada de un producto con una escena 3D que la cámara recorre al bajar, fondo líquido con los colores de la marca y un póster para quien no tenga WebGL.
 - Redacta un prompt para mostrar la fabricación de una pieza con vídeo y scroll reversible. Incluye una alternativa con imágenes estáticas.
 
 ## Recursos de la skill
@@ -43,6 +46,7 @@ En Codex invoca `$landing-pro`. En Claude Code usa `/landing-pro`.
 - [Flujo principal](skills/landing-pro/SKILL.md) y [dirección visual](skills/landing-pro/references/direccion.md).
 - [Componentes y vidrio](skills/landing-pro/references/patrones.md) con CSS y filtro SVG opcional.
 - [Scroll inmersivo](skills/landing-pro/references/recetas.md) con controlador de progreso y CSS.
+- [Profundidad 3D](skills/landing-pro/references/profundidad.md) con Three.js, React Three Fiber, shader líquido, secuencia de imágenes, GSAP ScrollTrigger, Lenis, modelos de Blender y WebGPU.
 - [Composición, movimiento y prompts](skills/landing-pro/references/movimiento.md).
 - [Integración de React, TypeScript, Tailwind y shadcn](skills/landing-pro/references/integracion.md).
-- [Orbit](skills/landing-pro/assets/react/orbit/demo.tsx) y [Stone House](skills/landing-pro/assets/react/stone/demo.tsx) como adaptaciones independientes. Copia el TSX y el CSS correspondientes desde [components/ui](skills/landing-pro/assets/react/components/ui). Ajusta los medios remotos, las fuentes y los destinos antes de publicar.
+- [Orbit](skills/landing-pro/assets/react/orbit/demo.tsx) y [Stone House](skills/landing-pro/assets/react/stone/demo.tsx) como adaptaciones independientes, y [Depth](skills/landing-pro/assets/react/depth/demo.tsx) como escena 3D propia sin medios externos. Copia el TSX y el CSS correspondientes desde [components/ui](skills/landing-pro/assets/react/components/ui). Ajusta los medios remotos, las fuentes y los destinos antes de publicar.
