@@ -1,9 +1,15 @@
 ---
 name: landing-pro
-description: Diseñar, implementar o auditar experiencias web en proyectos nuevos y existentes de cualquier sector. Usar para landing pages, webs comerciales, páginas de producto, portafolios, interfaces de aplicaciones, componentes aislados, demos interactivas, Liquid Glass, scroll inmersivo, vídeo por scroll, secuencias de imágenes, muros o marquees de imágenes, escenas 3D con Three.js, React Three Fiber, WebGL o WebGPU, shaders GLSL, GSAP ScrollTrigger, Lenis, modelos de Blender, tarjetas 3D, animaciones Motion, adaptación de referencias, integración de React o shadcn y prompts de diseño web. También cubre los encargos antes llamados componentes-pro y scroll-inmersivo.
+description: Diseñar, implementar o revisar la composición y la usabilidad de experiencias web en proyectos nuevos y existentes de cualquier sector. Usar para landing pages, webs comerciales, páginas de producto, portafolios, interfaces de aplicaciones, componentes aislados, demos interactivas, Liquid Glass, scroll inmersivo, vídeo por scroll, secuencias de imágenes, muros o marquees de imágenes, escenas 3D con Three.js, React Three Fiber, WebGL o WebGPU, shaders GLSL, GSAP ScrollTrigger, Lenis, modelos de Blender, tarjetas 3D, animaciones Motion, adaptación de referencias, integración de React o shadcn y prompts de diseño web. También cubre los encargos antes llamados componentes-pro y scroll-inmersivo.
 ---
 
 # Diseñar para una tarea concreta
+
+## Coordinar diseño y rendimiento
+
+- Mantener aquí la dirección visual, la composición, los componentes, los estados y la interacción. Para diagnosticar exclusivamente carga, retrasos o cortes, aplicar $rendimiento-web sin cambiar el diseño.
+- Al implementar o rediseñar una página, una demo o un cambio con impacto en carga, scroll o renderizado, activar también $rendimiento-web **antes de editar**. Definir un recorrido compartido y guardar su línea base. En una creación nueva medir primero una versión funcional equivalente. Para un encargo solo de diseño o prompt, incluir criterios verificables y distinguirlos de resultados medidos.
+- Elegir la técnica más ligera que conserve el efecto y la función. Diseñar primero el encuadre útil, el control accesible y la alternativa si fallan los medios o el contexto gráfico. Considerar los presupuestos 3D iniciales como referencias ajustables. Comprobar el coste de los ejemplos en el proyecto real.
 
 ## Entender el encargo
 
@@ -39,4 +45,5 @@ Consultar solo las filas que correspondan. Combinar técnicas cuando expliquen d
 1. Ejecutar las comprobaciones del repositorio que apliquen. Revisar cambios y dependencias. Probar montaje, dos instancias cuando proceda, desmontaje y ausencia de errores de consola.
 2. Inspeccionar capturas a 360–390, 768 y 1280–1440 px, también en una pantalla baja. Revisar zoom al 200 %, texto largo, foco visible, teclado, tacto sin hover, modo oscuro y contraste sobre los fondos extremos. Apuntar a 4.5:1 para texto normal y 3:1 para texto grande y controles esenciales.
 3. Recorrer inicio, mitad, final, regreso y recarga. Probar doble toque, cambiar de opción durante una transición, red lenta, fallo de medios y movimiento reducido. Si algo queda tapado, salta o bloquea la acción, corregirlo y repetir ese caso. No desactivar animaciones al detectar automatización.
-4. Comunicar qué se hizo, dónde se integra, qué se comprobó, qué se adaptó de las referencias y qué sigue sin verificar. Distinguir propuesta, demo local, cambio revisable y publicación.
+4. Repetir el recorrido de referencia con $rendimiento-web. Si no está disponible, comparar las mismas acciones, condiciones y dispositivo antes y después. Registrar tiempos de contenido principal e interacción, estabilidad visual y cadencia del movimiento. Revisar memoria y llamadas de dibujo en 3D. Corregir regresiones observadas y conservar la funcionalidad. Si no se puede medir, declarar la limitación.
+5. Comunicar qué se hizo, dónde se integra, qué se comprobó, qué se adaptó de las referencias y qué sigue sin verificar. Distinguir propuesta, demo local, cambio revisable y publicación.

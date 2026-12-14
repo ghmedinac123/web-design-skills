@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rendimiento web y fluidez"
+  short_description: "Mide y optimiza carga, interacción, scroll y escenas 3D"
+  default_prompt: "Usa $rendimiento-web para medir la página antes y después, corregir los cuellos de botella y verificar la fluidez en móvil sin perder funcionalidad."

@@ -1,0 +1,21 @@
+# Preservar profundidad y fluidez
+
+## Localizar el límite
+
+- Mantener el encuadre, la tarea y los medios al comparar. Probar por separado resolución interna, número de objetos, coste del material, transparencias, sombras y posprocesado. Restablecer cada variable. Si bajar resolución ayuda, investigar relleno, ancho de banda y pasadas. Si reducir objetos ayuda, revisar llamadas de dibujo, animación y coste de CPU. Confirmar con trazas, sin deducir saturación de GPU por rAF.
+- Registrar tiempo hasta primer cuadro útil, intervalos de animación, cargas, llamadas y triángulos por cuadro completo, texturas, geometrías y evolución al desmontar. En Three.js con varias pasadas, comprobar cuándo se reinicia renderer.info. Los contadores de recursos no expresan bytes de VRAM. Usar temporizadores GPU asíncronos solo si se admiten y descartar resultados inválidos. Evitar lecturas síncronas de píxeles en el bucle.
+- Comparar el primer uso con la escena caliente. Revisar compilación de shaders, decodificación, subida de texturas, recolección de basura y trabajo al redimensionar. Perfilar un dispositivo limitado y otro de alta densidad. Tratar los presupuestos de diseño como hipótesis que se ajustan por escena.
+
+## Aplicar la corrección adecuada
+
+1. Mantener póster y controles HTML útiles hasta que haya un cuadro válido. Elegir CSS para profundidad simple, vídeo para una toma fija reversible o 3D para una cámara o producto interactivos. Conservar el efecto solicitado. Evitar introducir un segundo motor por conveniencia.
+2. Para una escena estática [renderizar bajo demanda](https://threejs.org/manual/en/rendering-on-demand.html). En React Three Fiber usar frameloop="demand" e invalidate al cambiar cámara, recursos o controles. Mantener cuadros durante la inercia y detener al converger. En animación continua usar un solo reloj basado en tiempo, limitar el salto tras pausas y suspender fuera de vista. Reutilizar vectores, materiales y buffers. Evitar crear objetos y actualizar React por cuadro.
+3. Calcular píxeles como ancho CSS × alto CSS × DPR efectivo². Ajustar la resolución del lienzo al tamaño visible, evitando aplicar DPR dos veces. Probar límites de DPR escalonados según datos. Cambiar calidad tras ventanas sostenidas con histéresis y tiempo de espera, sin realocar buffers a cada gesto. Mantener texto y controles nítidos.
+4. Agrupar geometrías compatibles, instanciar objetos repetidos y usar niveles de detalle y descarte fuera de cámara. Ajustar texturas a su tamaño proyectado. Comparar GLB optimizado, Meshopt o Draco y texturas KTX2 teniendo en cuenta el coste del decodificador. Reducir solapamiento transparente, pases de pantalla completa, reflejos, muestras y sombras dinámicas antes de sacrificar el sujeto. Medir cada ajuste.
+5. Probar movimiento reducido, pérdida de contexto, fallo al cargar, retorno desde segundo plano y falta de WebGL o WebGPU. Conservar el póster y el flujo accesible sin dejar un tramo vacío. Si se restaura el contexto, recuperar recursos y redibujar sin duplicar el motor. [Liberar recursos propios](https://threejs.org/manual/en/cleanup.html) al desmontar, incluidos render targets, materiales, geometrías, texturas, bitmaps y trabajadores. Respetar recursos compartidos y la propiedad del renderer.
+
+## Vídeo y secuencias
+
+- Medir latencia de búsqueda y de presentación en ambos sentidos. Para vídeo usar muted y playsinline cuando proceda, dimensiones estables, soporte de rangos y fotogramas clave adecuados. Solicitar solo cuadros diferentes, mantener el último destino mientras hay una búsqueda pendiente y recuperar errores. Observar la presentación con requestVideoFrameCallback si existe. Mantener el último cuadro válido y probar el final sin reinicio accidental.
+- Para secuencias, priorizar cuadro visible y vecinos según dirección. Limitar concurrencia y memoria por bytes decodificados, cancelar trabajo obsoleto, expulsar con caché acotada y cerrar ImageBitmap. Un cuadro RGBA de 1920 × 1080 ocupa unos 7,9 MiB antes de copias adicionales. Evitar precargar la secuencia completa.
+- En vidrio, refracción o muros 3D comprobar que el coste de componer varias capas no se suma a un fondo animado innecesariamente. Ofrecer una alternativa legible y probar todas las paletas. Mantener el audio opcional tras gesto, atenuarlo o pausarlo al salir y liberar sus recursos.
