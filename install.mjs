@@ -5,7 +5,7 @@ import {homedir} from 'node:os'
 import {fileURLToPath} from 'node:url'
 
 const source = join(dirname(fileURLToPath(import.meta.url)), 'skills')
-const names = ['landing-pro']
+const names = ['landing-pro', 'rendimiento-web']
 const legacy = ['componentes-pro', 'scroll-inmersivo']
 // Carpeta de skills de cada cliente dentro del proyecto y dentro del usuario.
 const places = {
